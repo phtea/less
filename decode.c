@@ -170,6 +170,7 @@ static unsigned char cmdtable[] =
 	CONTROL('X'),CONTROL('V'),0,    A_EXAMINE,
 	':','n',0,                      A_NEXT_FILE,
 	':','p',0,                      A_PREV_FILE,
+	CONTROL('H'),0,                	A_HIGHLIGHT,
 	CONTROL('O'),CONTROL('N'),0,    A_OSC8_F_SEARCH,
 	CONTROL('O'),'n',0,             A_OSC8_F_SEARCH,
 	CONTROL('O'),CONTROL('P'),0,    A_OSC8_B_SEARCH,

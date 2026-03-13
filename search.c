@@ -19,6 +19,29 @@
 #define MINPOS(a,b)     (((a) < (b)) ? (a) : (b))
 #define MAXPOS(a,b)     (((a) > (b)) ? (a) : (b))
 
+#define MAX_USER_HL 64
+
+struct user_hl_rule {
+    char pattern[128];
+    int color;
+};
+
+static struct user_hl_rule user_hl[MAX_USER_HL];
+static int user_hl_count = 0;
+
+static int color_palette[] = {
+    1, 2, 3, 4, 5, 6, 7,
+    9, 10, 11, 12, 13, 14
+};
+
+#define COLOR_COUNT (sizeof(color_palette)/sizeof(int))
+
+static int next_color()
+{
+    int c = color_palette[user_hl_count % COLOR_COUNT];
+    return (c << AT_COLOR_SHIFT);
+}
+
 extern int sigs;
 extern int how_search;
 extern int caseless;
@@ -1652,6 +1675,24 @@ static int search_range(POSITION pos, POSITION endpos, int search_type, int matc
 		cline = (char *) ecalloc(1, cvt_len);
 		chpos = cvt_alloc_chpos(cvt_len);
 		cvt_text(cline, line, chpos, &line_len, cvt_ops);
+		for (int i = 0; i < user_hl_count; i++)
+		{
+			const char *pattern = user_hl[i].pattern;
+			const char *p = strstr(cline, pattern);
+
+			while (p)
+			{
+				struct hilite hl;
+
+				hl.hl_startpos = linepos + (p - cline);
+				hl.hl_endpos   = hl.hl_startpos + strlen(pattern);
+				hl.hl_attr     = AT_HILITE | user_hl[i].color;
+
+				add_hilite(&hilite_anchor, &hl);
+
+				p = strstr(p + 1, pattern);
+			}
+		}
 
 #if HILITE_SEARCH
 		/*
@@ -2196,6 +2237,20 @@ public int search(int search_type, constant char *pattern, int n)
 #endif
 	return (0);
 }
+
+public void add_user_highlight(const char *pattern)
+{
+    if (user_hl_count >= MAX_USER_HL)
+        return;
+
+    strncpy(user_hl[user_hl_count].pattern, pattern, 127);
+    user_hl[user_hl_count].pattern[127] = '\0';
+
+    user_hl[user_hl_count].color = next_color();
+
+    user_hl_count++;
+}
+// TODO: maybe put under #if HILITE_SEARCH
 
 #if HILITE_SEARCH
 /*

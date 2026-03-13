@@ -1555,6 +1555,21 @@ public void commands(void)
 
 		switch (action)
 		{
+			case A_HIGHLIGHT:
+				{
+					const char *pat = prev_pattern_text();
+
+					if (pat == NULL || *pat == '\0')
+					{
+						error("No previous search", NULL_PARG);
+						break;
+					}
+
+					add_user_highlight(pat);
+					error("Highlight added: %s", &pat);
+					screen_trashed();
+					break;
+				}
 		case A_START_PASTE:
 			if (no_paste)
 				start_ignoring_input();
