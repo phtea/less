@@ -88,6 +88,7 @@
 #define A_END_PASTE            76 /* must not overlap EC_* */
 #define A_F_FOREVER_BELL       77
 #define A_HIGHLIGHT            78
+#define A_CLEAR_HIGHLIGHTS 79
 
 /* These values must not conflict with any A_* or EC_* value. */
 #define A_INVALID              100

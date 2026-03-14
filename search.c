@@ -33,8 +33,12 @@ static int user_hl_count = 0;
 static void apply_user_highlights(char *cline, int line_len, POSITION linepos);
 
 static int color_palette[] = {
-    1, 2, 3, 4, 5, 6, 7,
-    9, 10, 11, 12, 13, 14
+	1, // purple
+	2, // red
+	4, // sand
+	5, // cyan (text)
+	6, // blue
+	7, // light blue
 };
 
 #define COLOR_COUNT (sizeof(color_palette)/sizeof(int))

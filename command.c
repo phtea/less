@@ -1572,6 +1572,13 @@ public void commands(void)
 					screen_trashed();
 					break;
 				}
+			case A_CLEAR_HIGHLIGHTS:
+				{
+					clear_user_highlights();
+					clr_hilite();
+					screen_trashed();
+					break;
+				}
 			case A_START_PASTE:
 			if (no_paste)
 				start_ignoring_input();
