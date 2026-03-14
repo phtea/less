@@ -1565,12 +1565,14 @@ public void commands(void)
 						break;
 					}
 
-					add_user_highlight(pat);
+					add_user_highlight();
+
 					error("Highlight added: %s", &pat);
+
 					screen_trashed();
 					break;
 				}
-		case A_START_PASTE:
+			case A_START_PASTE:
 			if (no_paste)
 				start_ignoring_input();
 			break;
